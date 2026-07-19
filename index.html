@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvel Horizon | أفق جديد — Coaching, Art-Thérapie, Inclusion Numérique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E5AA8;
+            --secondary: #F5A623;
+            --accent: #4CAF50;
+            --dark: #2C3E50;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, #1E5AA8 0%, #4CAF50 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Arabic', sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .lang-toggle {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            margin-left: 1rem;
+        }
+
+        .lang-toggle:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        /* RTL Support */
+        body[dir="rtl"] {
+            font-family: 'Noto Sans Arabic', 'Poppins', sans-serif;
+        }
+
+        body[dir="rtl"] .about-grid,
+        body[dir="rtl"] .contact-grid {
+            direction: rtl;
+        }
+
+        body[dir="rtl"] .about-text {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .section-header p,
+        body[dir="rtl"] .program-card p,
+        body[dir="rtl"] .join-card p {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .contact-item {
+            direction: rtl;
+        }
+
+        body[dir="rtl"] .form-group label {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .modal-content {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .modal-content .form-group {
+            text-align: right;
+        }
+
+        body[dir="rtl"] select,
+        body[dir="rtl"] input,
+        body[dir="rtl"] textarea {
+            text-align: right;
+        }
+
+        /* Logo in nav */
+        .nav-logo-img {
+            height: 45px;
+            width: auto;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        body[dir="rtl"] .nav-logo-img {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 .arabic {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            display: block;
+            font-size: 2.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(245,166,35,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245,166,35,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about {
+            background: var(--light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .stat-card h4 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 5rem;
+            box-shadow: 0 20px 60px rgba(30,90,168,0.3);
+        }
+
+        /* Programs */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .program-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .program-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Open to All Banner */
+        .open-banner {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .open-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+
+        .open-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .open-banner p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .open-features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+            margin-top: 2rem;
+        }
+
+        .open-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .open-feature .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Join Section */
+        .join {
+            background: var(--light);
+        }
+
+        .join-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .join-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .join-card:hover {
+            transform: scale(1.02);
+        }
+
+        .join-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .join-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .join-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .contact-item .icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h1 .arabic {
+                font-size: 1.8rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .open-features {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 550px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .modal-content h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content .modal-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-content .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .modal-content .form-group input,
+        .modal-content .form-group select,
+        .modal-content .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .modal-content .form-group input:focus,
+        .modal-content .form-group select:focus,
+        .modal-content .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-content .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-content .btn-submit {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .modal-content .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30,90,168,0.4);
+        }
+
+        .modal-content .required {
+            color: #e74c3c;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo-text">Nouvel <span>Horizon</span></a>
+            <ul class="nav-links">
+                <li><a href="#accueil" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                <li><a href="#apropos" data-fr="À propos" data-ar="من نحن">À propos</a></li>
+                <li><a href="#programmes" data-fr="Programmes" data-ar="برامجنا">Programmes</a></li>
+                <li><a href="#rejoindre" data-fr="Rejoindre" data-ar="انضم إلينا">Rejoindre</a></li>
+                <li><a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+            </ul>
+            <div class="lang-toggle" onclick="toggleLanguage()">
+                <span id="lang-btn">🇲🇦 AR</span>
+            </div>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-badge" data-fr="🌟 Association à but non lucratif — Maroc" data-ar="🌟 جمعية غير ربحية — المغرب">🌟 Association à but non lucratif — Maroc</div>
+            <h1>
+                <span class="fr-text">Nouvel Horizon</span>
+                <span class="ar-text" style="display:none">أفق جديد</span>
+                <span class="arabic">أفق جديد</span>
+            </h1>
+            <p class="hero-subtitle" data-fr="Coaching · Art-Thérapie · Inclusion Numérique" data-ar="كوتشينغ · علاج بالفن · إدماج رقمي">Coaching · Art-Thérapie · Inclusion Numérique</p>
+            <p class="hero-description" data-fr="Un espace d'accompagnement ouvert à <b>tous</b>, sans distinction d'âge, de genre, de situation sociale ou de parcours. Ici, chacun trouve les outils pour se reconstruire, se remobiliser et avancer vers un avenir meilleur." data-ar="فضاء دعم مفتوح لل<b>جميع</b>، بلا تمييز في العمر أو الجنس أو الوضع الاجتماعي أو المسار. هنا، يجد كل شخص الأدوات لإعادة بناء نفسه، واستعادة حافزه، والتقدم نحو مستقبل أفضل.">
+                Un espace d'accompagnement ouvert à <b>tous</b>, sans distinction d'âge, de genre, de situation sociale ou de parcours. 
+                Ici, chacun trouve les outils pour se reconstruire, se remobiliser et avancer vers un avenir meilleur.
+            </p>
+            <div class="cta-buttons">
+                <a href="#rejoindre" class="btn btn-primary" data-fr="Devenir bénéficiaire" data-ar="كن مستفيداً">Devenir bénéficiaire</a>
+                <a href="#contact" class="btn btn-outline" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="apropos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-fr="Qui sommes-nous ?" data-ar="من نحن؟">Qui sommes-nous ?</h2>
+                <div class="divider"></div>
+                <p data-fr="Une association dédiée à l'accompagnement holistique de toute personne en situation de fragilité psychologique ou professionnelle." data-ar="جمعية مكرسة للدعم الشامل لكل شخص في وضعية هشاشة نفسية أو مهنية.">Une association dédiée à l'accompagnement holistique de toute personne en situation de fragilité psychologique ou professionnelle.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <h3 data-fr="Notre mission" data-ar="مهمتنا">Notre mission</h3>
+                    <p data-fr="<b>Nouvel Horizon</b> est née d'une conviction simple : chaque personne mérite une chance de se reconstruire, quelle que soit son histoire. Nous proposons un accompagnement unique qui combine <b>coaching personnalisé</b>, <b>art-thérapie</b> et <b>inclusion numérique</b> pour remobiliser les personnes en situation de chômage, de perte de motivation ou de transition de vie difficile." data-ar="<b>أفق جديد</b> ولدت من قناعة بسيطة: كل شخص يستحق فرصة لإعادة بناء نفسه، مهما كانت قصته. نقدم دعماً فريداً يجمع بين <b>الكوتشينغ الشخصي</b>، و<b>العلاج بالفن</b>، و<b>الإدماج الرقمي</b> لإعادة تحفيز الأشخاص في وضعية بطالة، أو فقدان الدافع، أو مرحلة انتقالية صعبة.">
+                        <b>Nouvel Horizon</b> est née d'une conviction simple : chaque personne mérite une chance de se reconstruire, 
+                        quelle que soit son histoire. Nous proposons un accompagnement unique qui combine <b>coaching personnalisé</b>, 
+                        <b>art-thérapie</b> et <b>inclusion numérique</b> pour remobiliser les personnes en situation de chômage, 
+                        de perte de motivation ou de transition de vie difficile.
+                    </p>
+                    <p data-fr="Notre approche est <b>inclusive et universelle</b> : nous accueillons <b>tout le monde</b> — hommes, femmes, jeunes, adultes, sans aucune barrière. Chaque parcours est unique, et chaque parcours mérite d'être respecté." data-ar="نهجنا <b>شامل وعالمي</b>: نرحب <b>بالجميع</b> — رجالاً ونساءً، شباباً وكباراً، بلا أي حواجز. كل مسار فريد، وكل مسار يستحق الاحترام.">
+                        Notre approche est <b>inclusive et universelle</b> : nous accueillons <b>tout le monde</b> — hommes, femmes, 
+                        jeunes, adultes, sans aucune barrière. Chaque parcours est unique, et chaque parcours mérite d'être respecté.
+                    </p>
+                    <p data-fr="Contrairement aux dispositifs classiques qui se concentrent uniquement sur la dimension technique de l'emploi, notre méthode soigne d'abord la blessure psychologique pour reconstruire une employabilité durable et authentique." data-ar="على عكس البرامج التقليدية التي تركز فقط على الجانب التقني للتوظيف، يعالج نهجنا أولاً الجرح النفسي لإعادة بناء قابلية توظيف دائمة وأصيلة.">
+                        Contrairement aux dispositifs classiques qui se concentrent uniquement sur la dimension technique de l'emploi, 
+                        notre méthode soigne d'abord la blessure psychologique pour reconstruire une employabilité durable et authentique.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <h4>50+</h4>
+                            <p data-fr="Bénéficiaires visés (An 1)" data-ar="مستفيدين مستهدفين (سنة 1)">Bénéficiaires visés (An 1)</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>5</h4>
+                            <p data-fr="Programmes d'accompagnement" data-ar="برامج دعم">Programmes d'accompagnement</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>30%</h4>
+                            <p data-fr="Taux de réinsertion visé" data-ar="نسبة الإدماج المستهدفة">Taux de réinsertion visé</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>100%</h4>
+                            <p data-fr="Inclusivité garantie" data-ar="شمولية مضمونة">Inclusivité garantie</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image fade-in">
+                    <div class="about-image-placeholder">
+                        <img src="logo_nouvel_horizon_v2.png" alt="Nouvel Horizon Logo" style="max-width:80%; max-height:80%; object-fit:contain;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open to All Banner -->
+    <section class="open-banner">
+        <h2 data-fr="🤝 Ouvert à tous, sans exception" data-ar="🤝 مفتوح للجميع، بلا استثناء">🤝 Ouvert à tous, sans exception</h2>
+        <p data-fr="Chez Nouvel Horizon, nous croyons que l'aide ne doit connaître aucune frontière. Notre porte est grande ouverte à <b>toutes les personnes</b> qui en ont besoin, indépendamment de l'âge, du genre, de l'origine ou de la situation sociale." data-ar="في أفق جديد، نؤمن بأن المساعدة لا يجب أن تعرف حدوداً. أبوابنا مفتوحة على مصراعيها <b>لجميع الأشخاص</b> الذين يحتاجونها، بغض النظر عن العمر أو الجنس أو الأصل أو الوضع الاجتماعي.">
+            Chez Nouvel Horizon, nous croyons que l'aide ne doit connaître aucune frontière. 
+            Notre porte est grande ouverte à <b>toutes les personnes</b> qui en ont besoin, 
+            indépendamment de l'âge, du genre, de l'origine ou de la situation sociale.
+        </p>
+        <div class="open-features">
+            <div class="open-feature">
+                <span class="icon">👥</span>
+                <span data-fr="Tous genres" data-ar="كل الجنسين">Tous genres</span>
+            </div>
+            <div class="open-feature">
+                <span class="icon">🎂</span>
+                <span data-fr="Tous âges (18+)" data-ar="كل الأعمار (+18)">Tous âges (18+)</span>
+            </div>
+            <div class="open-feature">
+                <span class="icon">🌍</span>
+                <span data-fr="Toutes origines" data-ar="كل الأصول">Toutes origines</span>
+            </div>
+            <div class="open-feature">
+                <span class="icon">💚</span>
+                <span data-fr="Toutes situations" data-ar="كل الوضعيات">Toutes situations</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programmes">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-fr="Nos programmes" data-ar="برامجنا">Nos programmes</h2>
+                <div class="divider"></div>
+                <p data-fr="Cinq piliers pour reconstruire, apprendre, et avancer ensemble." data-ar="خمس ركائز لإعادة البناء والتعلم والتقدم معاً.">Cinq piliers pour reconstruire, apprendre, et avancer ensemble.</p>
+            </div>
+
+            <div class="programs-grid">
+                <div class="program-card fade-in">
+                    <div class="program-icon">🎯</div>
+                    <h3 data-fr="Re-Start" data-ar="إعادة الانطلاق">Re-Start</h3>
+                    <p data-fr="Coaching personnalisé en 6 séances pour retrouver la confiance en soi, définir un projet professionnel et surmonter les blocages psychologiques liés à l'échec ou à la dépendance." data-ar="كوتشينغ شخصي في 6 جلسات لاستعادة الثقة بالنفس، وتحديد مشروع مهني، وتجاوز العوائق النفسية المرتبطة بالفشل أو الاعتمادية.">Coaching personnalisé en 6 séances pour retrouver la confiance en soi, définir un projet professionnel et surmonter les blocages psychologiques liés à l'échec ou à la dépendance.</p>
+                </div>
+
+                <div class="program-card fade-in">
+                    <div class="program-icon">🎨</div>
+                    <h3 data-fr="CréActifs" data-ar="الإبداعيون">CréActifs</h3>
+                    <p data-fr="Ateliers d'art-thérapie (peinture, théâtre, musique, sculpture) comme levier de libération émotionnelle, de reconstruction personnelle et de développement des soft skills." data-ar="ورش علاج بالفن (رسم، مسرح، موسيقى، نحت) كرافعة للتحرر العاطفي، وإعادة بناء الذات، وتطوير المهارات الناعمة.">Ateliers d'art-thérapie (peinture, théâtre, musique, sculpture) comme levier de libération émotionnelle, de reconstruction personnelle et de développement des soft skills.</p>
+                </div>
+
+                <div class="program-card fade-in">
+                    <div class="program-icon">💻</div>
+                    <h3 data-fr="ConnectLab" data-ar="المختبر الرقمي">ConnectLab</h3>
+                    <p data-fr="Formation aux outils numériques (bureautique, réseaux sociaux professionnels, e-commerce) pour l'autonomie économique et la création de revenus en ligne." data-ar="تكوين في الأدوات الرقمية (الأوفيس، الشبكات الاجتماعية المهنية، التجارة الإلكترونية) للاستقلال الاقتصادي وخلق مداخيل عبر الإنترنت.">Formation aux outils numériques (bureautique, réseaux sociaux professionnels, e-commerce) pour l'autonomie économique et la création de revenus en ligne.</p>
+                </div>
+
+                <div class="program-card fade-in">
+                    <div class="program-icon">💬</div>
+                    <h3 data-fr="Cercles de Parole" data-ar="حلقات الكلام">Cercles de Parole</h3>
+                    <p data-fr="Espaces sécurisés de soutien mutuel entre pairs, animés par des professionnels, pour rompre l'isolement et créer un réseau solidaire." data-ar="فضاءات آمنة للدعم المتبادل بين الأقران، يؤطرها محترفون، لكسر العزلة وبناء شبكة تضامنية.">Espaces sécurisés de soutien mutuel entre pairs, animés par des professionnels, pour rompre l'isolement et créer un réseau solidaire.</p>
+                </div>
+
+                <div class="program-card fade-in">
+                    <div class="program-icon">🤝</div>
+                    <h3 data-fr="Mentorat Alumni" data-ar="الإرشاد من الخريجين">Mentorat Alumni</h3>
+                    <p data-fr="Anciens bénéficiaires deviennent mentors pour les nouveaux, créant un cycle vertueux de transmission, d'entraide et d'empowerment communautaire." data-ar="المستفيدون السابقون يصبحون مرشدين للجدد، مما يخلق دورة فاضلة من التراث والتعاون والتمكين المجتمعي.">Anciens bénéficiaires deviennent mentors pour les nouveaux, créant un cycle vertueux de transmission, d'entraide et d'empowerment communautaire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join" id="rejoindre">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-fr="Rejoignez-nous" data-ar="انضم إلينا">Rejoignez-nous</h2>
+                <div class="divider"></div>
+                <p data-fr="Plusieurs façons de participer à l'aventure Nouvel Horizon." data-ar="عدة طرق للمشاركة في مغامرة أفق جديد.">Plusieurs façons de participer à l'aventure Nouvel Horizon.</p>
+            </div>
+
+            <div class="join-grid">
+                <div class="join-card fade-in">
+                    <div class="icon">🙋</div>
+                    <h3 data-fr="Bénéficiaire" data-ar="مستفيد">Bénéficiaire</h3>
+                    <p data-fr="Vous traversez une période de chômage, de perte de motivation ou de transition difficile ? Nos programmes sont là pour vous accompagner, gratuitement et sans jugement." data-ar="تمرون بفترة بطالة، أو فقدان دافع، أو مرحلة انتقالية صعبة؟ برامجنا هنا لدعمكم، مجاناً وبدون حكم.">Vous traversez une période de chômage, de perte de motivation ou de transition difficile ? Nos programmes sont là pour vous accompagner, gratuitement et sans jugement.</p>
+                    <button class="btn btn-primary" onclick="openModal('modal-beneficiaire')" data-fr="S'inscrire" data-ar="سجل الآن">S'inscrire</button>
+                </div>
+
+                <div class="join-card fade-in">
+                    <div class="icon">🎓</div>
+                    <h3 data-fr="Volontaire / Animateur" data-ar="متطوع / مؤطر">Volontaire / Animateur</h3>
+                    <p data-fr="Vous êtes coach, artiste, psychologue, formateur en digital ou simplement passionné par l'accompagnement humain ? Rejoignez notre équipe de volontaires et faites la différence." data-ar="أنتم كوتش، فنان، نفساني، مكون رقمي، أو ببساطة شغوف بالدعم الإنساني؟ انضموا إلى فريق متطوعينا واصنعوا الفرق.">Vous êtes coach, artiste, psychologue, formateur en digital ou simplement passionné par l'accompagnement humain ? Rejoignez notre équipe de volontaires et faites la différence.</p>
+                    <button class="btn btn-primary" onclick="openModal('modal-volontaire')" data-fr="Devenir volontaire" data-ar="كن متطوعاً">Devenir volontaire</button>
+                </div>
+
+                <div class="join-card fade-in">
+                    <div class="icon">🏢</div>
+                    <h3 data-fr="Partenaire / Mécène" data-ar="شريك / راعٍ">Partenaire / Mécène</h3>
+                    <p data-fr="Vous représentez une entreprise, une collectivité ou une fondation ? Soutenez notre mission par un partenariat logistique, un don matériel ou un mécénat financier." data-ar="تمثلون شركة، جماعة ترابية، أو مؤسسة؟ ادعموا مهمتنا عبر شراكة لوجستيكية، أو تبرع عيني، أو رعاية مالية.">Vous représentez une entreprise, une collectivité ou une fondation ? Soutenez notre mission par un partenariat logistique, un don matériel ou un mécénat financier.</p>
+                    <button class="btn btn-primary" onclick="openModal('modal-partenaire')" data-fr="Proposer un partenariat" data-ar="اقترح شراكة">Proposer un partenariat</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-fr="Contactez-nous" data-ar="اتصل بنا">Contactez-nous</h2>
+                <div class="divider"></div>
+                <p data-fr="Une question ? Une envie de collaborer ? Écrivez-nous." data-ar="سؤال؟ رغبة في التعاون؟ اكتبوا لنا.">Une question ? Une envie de collaborer ? Écrivez-nous.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3 data-fr="Restons en contact" data-ar="لنبق على تواصل">Restons en contact</h3>
+
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <span>El Jadida, Maroc</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="icon">📧</span>
+                        <span>nejoua@contact-nouvelhorizon-ma.com</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="icon">📱</span>
+                        <span>06 45 47 95 89</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="icon">🕐</span>
+                        <span data-fr="Lundi — Samedi : 9h00 — 18h00" data-ar="الإثنين — السبت: 9:00 — 18:00">Lundi — Samedi : 9h00 — 18h00</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="icon">🔗</span>
+                        <span data-fr="Suivez-nous sur Facebook, Instagram & LinkedIn" data-ar="تابعونا على فيسبوك وإنستغرام ولينكدإن">Suivez-nous sur Facebook, Instagram & LinkedIn</span>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in">
+                    <form onsubmit="event.preventDefault(); alert('Merci pour votre message ! Nous vous contacterons bientôt.');">
+                        <div class="form-group">
+                            <label data-fr="Nom complet *" data-ar="الاسم الكامل *">Nom complet *</label>
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-fr="Email *" data-ar="البريد الإلكتروني *">Email *</label>
+                            <input type="email" placeholder="votre@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                            <input type="tel" placeholder="06 XX XX XX XX">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-fr="Vous êtes *" data-ar="أنتم *">Vous êtes *</label>
+                            <select required>
+                                <option value="">-- Choisir --</option>
+                                <option value="beneficiaire" data-fr="Bénéficiaire potentiel" data-ar="مستفيد محتمل">Bénéficiaire potentiel</option>
+                                <option value="volontaire" data-fr="Volontaire / Animateur" data-ar="متطوع / مؤطر">Volontaire / Animateur</option>
+                                <option value="partenaire" data-fr="Partenaire / Mécène" data-ar="شريك / راعٍ">Partenaire / Mécène</option>
+                                <option value="autre" data-fr="Autre" data-ar="آخر">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-fr="Message *" data-ar="الرسالة *">Message *</label>
+                            <textarea placeholder="Dites-nous tout..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%" data-fr="Envoyer le message" data-ar="أرسل الرسالة">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Nouvel Horizon <span style="color:#F5A623">أفق جديد</span></h3>
+                <p data-fr="Coaching · Art-Thérapie · Inclusion Numérique<br><br>Association à but non lucratif régie par le Dahir n° 1-58-376.<br>Ouverte à tous, sans distinction d'âge, de genre ou de situation." data-ar="كوتشينغ · علاج بالفن · إدماج رقمي<br><br>جمعية غير ربحية خاضعة للظهير رقم 1-58-376.<br>مفتوحة للجميع، بلا تمييز في العمر أو الجنس أو الوضع.">Coaching · Art-Thérapie · Inclusion Numérique<br><br>
+                Association à but non lucratif régie par le Dahir n° 1-58-376.<br>
+                Ouverte à tous, sans distinction d'âge, de genre ou de situation.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4 data-fr="Navigation" data-ar="التنقل">Navigation</h4>
+                <ul>
+                    <li><a href="#accueil" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                    <li><a href="#apropos" data-fr="À propos" data-ar="من نحن">À propos</a></li>
+                    <li><a href="#programmes" data-fr="Programmes" data-ar="برامجنا">Programmes</a></li>
+                    <li><a href="#rejoindre" data-fr="Rejoindre" data-ar="انضم إلينا">Rejoindre</a></li>
+                    <li><a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 data-fr="Légal" data-ar="قانوني">Légal</h4>
+                <ul>
+                    <li><a href="#" data-fr="Charte éthique" data-ar="ميثاق الأخلاق">Charte éthique</a></li>
+                    <li><a href="#" data-fr="Politique de confidentialité" data-ar="سياسة الخصوصية">Politique de confidentialité</a></li>
+                    <li><a href="#" data-fr="Mentions légales" data-ar="إشارات قانونية">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Association Nouvel Horizon — Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOutside(event, modalId) {
+            if (event.target === document.getElementById(modalId)) {
+                closeModal(modalId);
+            }
+        }
+
+        function handleFormSubmit(event, type) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            let message = '✅ Merci ! Votre demande a bien été enregistrée.\n\n';
+            message += 'Type : ' + type + '\n';
+            message += 'Nous vous contacterons très bientôt sur le numéro : 06 45 47 95 89\n';
+            message += 'ou par email : nejoua@contact-nouvelhorizon-ma.com';
+            alert(message);
+            form.reset();
+            closeModal('modal-' + type);
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Language Toggle
+        let currentLang = 'fr';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            const btn = document.getElementById('lang-btn');
+            const body = document.body;
+
+            if (currentLang === 'ar') {
+                btn.textContent = '🇫🇷 FR';
+                body.setAttribute('dir', 'rtl');
+            } else {
+                btn.textContent = '🇲🇦 AR';
+                body.removeAttribute('dir');
+            }
+
+            // Update all elements with data-fr and data-ar
+            document.querySelectorAll('[data-fr][data-ar]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.getAttribute('data-' + currentLang);
+                } else if (el.tagName === 'OPTION') {
+                    el.textContent = el.getAttribute('data-' + currentLang);
+                } else {
+                    el.innerHTML = el.getAttribute('data-' + currentLang);
+                }
+            });
+
+            // Update nav links
+            document.querySelectorAll('.nav-links a[data-fr][data-ar]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+        }
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+            navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+        });
+    </script>
+
+
+    <!-- Modal: Bénéficiaire -->
+    <div class="modal-overlay" id="modal-beneficiaire" onclick="closeModalOutside(event, 'modal-beneficiaire')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-beneficiaire')">&times;</button>
+            <h3>🙋 S'inscrire comme bénéficiaire</h3>
+            <p class="modal-subtitle">Remplissez ce formulaire pour rejoindre nos programmes d'accompagnement. Tous les champs sont confidentiels.</p>
+            <form onsubmit="handleFormSubmit(event, 'bénéficiaire')">
+                <div class="form-group">
+                    <label>Nom complet <span class="required">*</span></label>
+                    <input type="text" name="nom" placeholder="Votre nom et prénom" required>
+                </div>
+                <div class="form-group">
+                    <label>Âge <span class="required">*</span></label>
+                    <input type="number" name="age" placeholder="Ex: 28" min="18" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone <span class="required">*</span></label>
+                    <input type="tel" name="telephone" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Ville <span class="required">*</span></label>
+                    <input type="text" name="ville" placeholder="Ex: El Jadida" required>
+                </div>
+                <div class="form-group">
+                    <label>Situation actuelle <span class="required">*</span></label>
+                    <select name="situation" required>
+                        <option value="">-- Choisir --</option>
+                        <option value="chomage">En situation de chômage</option>
+                        <option value="perte_motivation">Perte de motivation / démotivation</option>
+                        <option value="transition">Transition de vie difficile</option>
+                        <option value="reconversion">Reconversion professionnelle</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Programme souhaité <span class="required">*</span></label>
+                    <select name="programme" required>
+                        <option value="">-- Choisir --</option>
+                        <option value="restart">Coaching Re-Start</option>
+                        <option value="creatifs">Ateliers CréActifs</option>
+                        <option value="digital">Lab Digital ConnectHer</option>
+                        <option value="parole">Cercles de Parole</option>
+                        <option value="tous">Tous les programmes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message / Motivation</label>
+                    <textarea name="message" placeholder="Parlez-nous de vous et de ce que vous espérez trouver chez Nouvel Horizon..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Envoyer ma demande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Volontaire -->
+    <div class="modal-overlay" id="modal-volontaire" onclick="closeModalOutside(event, 'modal-volontaire')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-volontaire')">&times;</button>
+            <h3>🎓 Devenir volontaire / animateur</h3>
+            <p class="modal-subtitle">Rejoignez notre équipe de bénévoles et mettez vos compétences au service de l'accompagnement humain.</p>
+            <form onsubmit="handleFormSubmit(event, 'volontaire')">
+                <div class="form-group">
+                    <label>Nom complet <span class="required">*</span></label>
+                    <input type="text" name="nom" placeholder="Votre nom et prénom" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone <span class="required">*</span></label>
+                    <input type="tel" name="telephone" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" name="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Profession / Domaine d'expertise <span class="required">*</span></label>
+                    <select name="expertise" required>
+                        <option value="">-- Choisir --</option>
+                        <option value="coaching">Coaching / Développement personnel</option>
+                        <option value="psychologie">Psychologie / Art-thérapie</option>
+                        <option value="art">Arts (peinture, théâtre, musique, sculpture)</option>
+                        <option value="digital">Informatique / Digital / Formation</option>
+                        <option value="social">Travail social / Accompagnement</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Disponibilité <span class="required">*</span></label>
+                    <select name="disponibilite" required>
+                        <option value="">-- Choisir --</option>
+                        <option value="temps_plein">Temps plein</option>
+                        <option value="mi_temps">Mi-temps</option>
+                        <option value="weekend">Week-ends uniquement</option>
+                        <option value="ponctuel">Ponctuel (événements)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Expérience / Motivation <span class="required">*</span></label>
+                    <textarea name="experience" placeholder="Décrivez brièvement votre expérience et pourquoi vous souhaitez rejoindre Nouvel Horizon..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Envoyer ma candidature</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Partenaire -->
+    <div class="modal-overlay" id="modal-partenaire" onclick="closeModalOutside(event, 'modal-partenaire')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-partenaire')">&times;</button>
+            <h3>🏢 Proposer un partenariat</h3>
+            <p class="modal-subtitle">Vous représentez une entreprise, une collectivité ou une fondation ? Discutons de la collaboration.</p>
+            <form onsubmit="handleFormSubmit(event, 'partenaire')">
+                <div class="form-group">
+                    <label>Nom de l'organisation <span class="required">*</span></label>
+                    <input type="text" name="organisation" placeholder="Nom de l'entreprise, association, commune..." required>
+                </div>
+                <div class="form-group">
+                    <label>Nom du contact <span class="required">*</span></label>
+                    <input type="text" name="nom" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label>Fonction / Poste</label>
+                    <input type="text" name="poste" placeholder="Ex: Responsable RSE, Directeur...">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone <span class="required">*</span></label>
+                    <input type="tel" name="telephone" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="form-group">
+                    <label>Email professionnel <span class="required">*</span></label>
+                    <input type="email" name="email" placeholder="contact@entreprise.ma" required>
+                </div>
+                <div class="form-group">
+                    <label>Type de partenariat souhaité <span class="required">*</span></label>
+                    <select name="type_partenariat" required>
+                        <option value="">-- Choisir --</option>
+                        <option value="mecenat">Mécénat financier</option>
+                        <option value="don_materiel">Don matériel (ordinateurs, fournitures...)</option>
+                        <option value="espace">Mise à disposition d'espace</option>
+                        <option value="expertise">Mise à disposition d'expertise</option>
+                        <option value="communication">Partenariat média / communication</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message / Proposition <span class="required">*</span></label>
+                    <textarea name="message" placeholder="Décrivez votre proposition de partenariat et ce que vous pouvez apporter à Nouvel Horizon..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Envoyer la proposition</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
